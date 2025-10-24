@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SAM Terminal</title>
+<style>
+  body {
+    margin: 0;
+    background-color: black;
+    color: #00ff00;
+    font-family: monospace;
+    font-size: 16px;
+    line-height: 1;
+  }
+  #container {
+    white-space: pre;
+  }
+</style>
+</head>
+<body>
+  <div id="container"></div>
+  <script>
+    const container = document.getElementById('container');
+    function renderSAM() {
+      const cols = Math.floor(window.innerWidth / 35);
+      const rows = Math.floor(window.innerHeight / 15);
+      let content = '';
+      for (let r = 0; r < rows; r++) {
+        let row = '';
+        for (let c = 0; c < cols; c++) {
+          row += 'SAM';
+        }
+        content += row + '\n';
+      }
+      container.textContent = content;
+    }
+    window.addEventListener('resize', renderSAM);
+    renderSAM();
+  </script>
+</body>
+</html>
